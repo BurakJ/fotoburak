@@ -1,237 +1,164 @@
-﻿const DEFAULT_PHOTOS = [
-  {
-    id: 'p1',
-    title: 'Kır Düğünü — İlk Dans',
-    category: 'Düğün',
-    url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80'
-  },
-  {
-    id: 'p2',
-    title: 'Gelin & Damat Portre',
-    category: 'Düğün',
-    url: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=80'
-  },
-  {
-    id: 'p3',
-    title: 'Nişan Yüzük Detayı',
-    category: 'Nişan',
-    url: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1000&q=80'
-  },
-  {
-    id: 'p4',
-    title: 'Gün Batımı Dış Çekim',
-    category: 'Dış Çekim',
-    url: 'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1000&q=80'
-  },
-  {
-    id: 'p5',
-    title: 'Doğal Işık Portre',
-    category: 'Portre',
-    url: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1000&q=80'
-  },
-  {
-    id: 'p6',
-    title: 'Şehir İçi Çift Çekimi',
-    category: 'Dış Çekim',
-    url: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1000&q=80'
-  }
+﻿var varsayilanFotolar = [
+  { id: 1, baslik: "Kır Düğünü", kat: "Düğün", url: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80" },
+  { id: 2, baslik: "Gelin & Damat", kat: "Düğün", url: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=80" },
+  { id: 3, baslik: "Nişan Yüzük", kat: "Nişan", url: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1000&q=80" },
+  { id: 4, baslik: "Gün Batımı", kat: "Dış Çekim", url: "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1000&q=80" },
+  { id: 5, baslik: "Doğal Portre", kat: "Portre", url: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1000&q=80" },
+  { id: 6, baslik: "Çift Çekimi", kat: "Dış Çekim", url: "https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1000&q=80" }
 ];
 
-const DEFAULT_INFO = {
-  phone: '0555 000 00 00',
-  email: 'iletisim@burakjfoto.com',
-  insta: '@burakjfoto',
-  city: 'Ankara'
+var varsayilanBilgi = {
+  tel: "0555 000 00 00",
+  mail: "iletisim@burakjfoto.com",
+  insta: "@burakjfoto",
+  sehir: "Karaman / Ermenek ve Çevresi"
 };
 
-function readStorage(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch (e) {
-    return fallback;
-  }
+var fotolar = JSON.parse(localStorage.getItem("bj_fotolar")) || varsayilanFotolar;
+var bilgi = JSON.parse(localStorage.getItem("bj_bilgi")) || varsayilanBilgi;
+var talepler = JSON.parse(localStorage.getItem("bj_talepler")) || [];
+var aktifKat = "Tümü";
+var girisYapildi = sessionStorage.getItem("bj_admin") === "1";
+
+function kaydet() {
+  localStorage.setItem("bj_fotolar", JSON.stringify(fotolar));
+  localStorage.setItem("bj_bilgi", JSON.stringify(bilgi));
+  localStorage.setItem("bj_talepler", JSON.stringify(talepler));
 }
 
-function saveStorage(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
-}
+function galeriCiz() {
+  var galeri = document.getElementById("galeri");
+  galeri.innerHTML = "";
+  var liste = aktifKat === "Tümü" ? fotolar : fotolar.filter(function(f) { return f.kat === aktifKat; });
 
-let photos = readStorage('burakj_photos', DEFAULT_PHOTOS);
-let info = readStorage('burakj_info', DEFAULT_INFO);
-let requests = readStorage('burakj_requests', []);
-let activeCategory = 'Tümü';
-let isAdmin = sessionStorage.getItem('burakj_admin') === '1';
-
-function renderGallery() {
-  const grid = document.getElementById('galleryGrid');
-  grid.innerHTML = '';
-  const list = activeCategory === 'Tümü'
-    ? photos
-    : photos.filter(p => p.category === activeCategory);
-
-  list.forEach(item => {
-    const card = document.createElement('div');
-    card.className = 'photo-card';
-    card.innerHTML =
-      '<img src="' + item.url + '" alt="' + item.title + '" loading="lazy" />' +
-      '<div class="photo-meta"><strong>' + item.title + '</strong><span>' + item.category + '</span></div>';
-    card.addEventListener('click', () => openLightbox(item));
-    grid.appendChild(card);
+  liste.forEach(function(f) {
+    var kart = document.createElement("div");
+    kart.className = "foto-kart";
+    kart.innerHTML = '<img src="' + f.url + '" alt="' + f.baslik + '"><div><strong>' + f.baslik + '</strong><span>' + f.kat + '</span></div>';
+    kart.onclick = function() {
+      document.getElementById("buyukFoto").src = f.url;
+      document.getElementById("buyukYazi").textContent = f.baslik + " — " + f.kat;
+      document.getElementById("fotoModal").classList.remove("gizli");
+    };
+    galeri.appendChild(kart);
   });
 }
 
-function renderInfo() {
-  document.getElementById('infoPhone').textContent = info.phone;
-  document.getElementById('infoEmail').textContent = info.email;
-  document.getElementById('infoInsta').textContent = info.insta;
-  document.getElementById('infoCity').textContent = info.city;
-
-  document.getElementById('editPhone').value = info.phone;
-  document.getElementById('editEmail').value = info.email;
-  document.getElementById('editInsta').value = info.insta;
-  document.getElementById('editCity').value = info.city;
+function bilgiCiz() {
+  document.getElementById("bilgiTel").textContent = bilgi.tel;
+  document.getElementById("bilgiMail").textContent = bilgi.mail;
+  document.getElementById("bilgiInsta").textContent = bilgi.insta;
+  document.getElementById("bilgiSehir").textContent = bilgi.sehir;
+  document.getElementById("eTel").value = bilgi.tel;
+  document.getElementById("eMail").value = bilgi.mail;
+  document.getElementById("eInsta").value = bilgi.insta;
+  document.getElementById("eSehir").value = bilgi.sehir;
 }
 
-function renderQr() {
-  const siteUrl = window.location.href.split('#')[0];
-  const qrSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=420x420&data=' + encodeURIComponent(siteUrl);
-  document.getElementById('qrUrlText').textContent = siteUrl;
-  document.getElementById('qrImage').src = qrSrc;
-  document.getElementById('downloadQrBtn').href = qrSrc;
+function qrCiz() {
+  var adres = window.location.href.split("#")[0];
+  var qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=" + encodeURIComponent(adres);
+  document.getElementById("qrResim").src = qrUrl;
+  document.getElementById("qrIndir").href = qrUrl;
 }
 
-function openLightbox(item) {
-  document.getElementById('lightboxImg').src = item.url;
-  document.getElementById('lightboxCaption').textContent = item.title + ' — ' + item.category;
-  document.getElementById('lightboxModal').classList.remove('hidden');
-}
+function adminCiz() {
+  document.getElementById("girisForm").classList.toggle("gizli", girisYapildi);
+  document.getElementById("adminIcerik").classList.toggle("gizli", !girisYapildi);
+  if (!girisYapildi) return;
 
-function renderAdminLists() {
-  const photoList = document.getElementById('adminPhotoList');
-  photoList.innerHTML = '';
-  photos.forEach(item => {
-    const row = document.createElement('div');
-    row.className = 'admin-item';
-    row.innerHTML = '<span>' + item.title + ' (' + item.category + ')</span>';
-    const del = document.createElement('button');
-    del.type = 'button';
-    del.className = 'del-btn';
-    del.textContent = 'Sil';
-    del.addEventListener('click', () => {
-      photos = photos.filter(p => p.id !== item.id);
-      saveStorage('burakj_photos', photos);
-      renderGallery();
-      renderAdminLists();
-    });
-    row.appendChild(del);
-    photoList.appendChild(row);
+  var fListe = document.getElementById("adminFotoListe");
+  fListe.innerHTML = "";
+  fotolar.forEach(function(f) {
+    var satir = document.createElement("div");
+    satir.className = "satir";
+    satir.innerHTML = "<span>" + f.baslik + " (" + f.kat + ")</span>";
+    var sil = document.createElement("button");
+    sil.textContent = "Sil";
+    sil.className = "buton-kucuk";
+    sil.onclick = function() {
+      fotolar = fotolar.filter(function(x) { return x.id !== f.id; });
+      kaydet(); galeriCiz(); adminCiz();
+    };
+    satir.appendChild(sil);
+    fListe.appendChild(satir);
   });
 
-  const reqList = document.getElementById('adminReqList');
-  reqList.innerHTML = '';
-  if (requests.length === 0) {
-    reqList.innerHTML = '<p class="muted">Henüz talep yok.</p>';
-    return;
-  }
-  requests.forEach(r => {
-    const row = document.createElement('div');
-    row.className = 'admin-item';
-    row.innerHTML = '<span><strong>' + r.name + '</strong> — ' + r.phone + ' (' + r.type + ')<br><small class="muted">' + (r.note || '') + '</small></span>';
-    reqList.appendChild(row);
+  var tListe = document.getElementById("adminTalepListe");
+  tListe.innerHTML = talepler.length ? "" : "<p class='soluk'>Talep yok.</p>";
+  talepler.forEach(function(t) {
+    var satir = document.createElement("div");
+    satir.className = "satir";
+    satir.innerHTML = "<span><strong>" + t.ad + "</strong> — " + t.tel + " (" + t.tur + ")<br>" + t.not + "</span>";
+    tListe.appendChild(satir);
   });
 }
 
-function syncAdminView() {
-  document.getElementById('loginForm').classList.toggle('hidden', isAdmin);
-  document.getElementById('adminBody').classList.toggle('hidden', !isAdmin);
-  if (isAdmin) renderAdminLists();
-}
+document.getElementById("filtreler").onclick = function(e) {
+  if (!e.target.dataset.kat) return;
+  aktifKat = e.target.dataset.kat;
+  document.querySelectorAll(".filtre").forEach(function(b) { b.classList.remove("aktif"); });
+  e.target.classList.add("aktif");
+  galeriCiz();
+};
 
-document.getElementById('filterBar').addEventListener('click', e => {
-  const btn = e.target.closest('.filter-btn');
-  if (!btn) return;
-  activeCategory = btn.dataset.cat;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderGallery();
-});
-
-document.getElementById('contactForm').addEventListener('submit', e => {
+document.getElementById("talepForm").onsubmit = function(e) {
   e.preventDefault();
-  const entry = {
-    id: String(Date.now()),
-    name: document.getElementById('reqName').value.trim(),
-    phone: document.getElementById('reqPhone').value.trim(),
-    type: document.getElementById('reqType').value,
-    note: document.getElementById('reqNote').value.trim()
-  };
-  requests.unshift(entry);
-  saveStorage('burakj_requests', requests);
+  talepler.unshift({
+    ad: document.getElementById("ad").value,
+    tel: document.getElementById("tel").value,
+    tur: document.getElementById("tur").value,
+    not: document.getElementById("not").value
+  });
+  kaydet();
   e.target.reset();
-  document.getElementById('contactMsg').textContent = 'Talebiniz alındı, en kısa sürede dönüş yapılacaktır.';
-});
+  document.getElementById("formMesaj").textContent = "Talebiniz alındı.";
+};
 
-document.getElementById('closeLightbox').addEventListener('click', () => {
-  document.getElementById('lightboxModal').classList.add('hidden');
-});
+document.getElementById("fotoKapat").onclick = function() { document.getElementById("fotoModal").classList.add("gizli"); };
+document.getElementById("adminAc").onclick = function() { adminCiz(); document.getElementById("adminModal").classList.remove("gizli"); };
+document.getElementById("adminKapat").onclick = function() { document.getElementById("adminModal").classList.add("gizli"); };
 
-document.getElementById('openAdminBtn').addEventListener('click', () => {
-  syncAdminView();
-  document.getElementById('adminModal').classList.remove('hidden');
-});
-
-document.getElementById('closeAdmin').addEventListener('click', () => {
-  document.getElementById('adminModal').classList.add('hidden');
-});
-
-document.getElementById('loginForm').addEventListener('submit', e => {
+document.getElementById("girisForm").onsubmit = function(e) {
   e.preventDefault();
-  const u = document.getElementById('loginUser').value.trim();
-  const p = document.getElementById('loginPass').value;
-  if (u === 'admin' && p === 'burak') {
-    isAdmin = true;
-    sessionStorage.setItem('burakj_admin', '1');
-    document.getElementById('loginMsg').textContent = '';
-    syncAdminView();
+  if (document.getElementById("kadi").value === "admin" && document.getElementById("sifre").value === "burak") {
+    girisYapildi = true;
+    sessionStorage.setItem("bj_admin", "1");
+    document.getElementById("girisHata").textContent = "";
+    adminCiz();
   } else {
-    document.getElementById('loginMsg').textContent = 'Kullanıcı adı veya şifre hatalı.';
+    document.getElementById("girisHata").textContent = "Hatalı kullanıcı adı veya şifre.";
   }
-});
+};
 
-document.getElementById('logoutBtn').addEventListener('click', () => {
-  isAdmin = false;
-  sessionStorage.removeItem('burakj_admin');
-  syncAdminView();
-});
+document.getElementById("cikisBtn").onclick = function() {
+  girisYapildi = false;
+  sessionStorage.removeItem("bj_admin");
+  adminCiz();
+};
 
-document.getElementById('addPhotoForm').addEventListener('submit', e => {
+document.getElementById("fotoEkleForm").onsubmit = function(e) {
   e.preventDefault();
-  const item = {
-    id: String(Date.now()),
-    title: document.getElementById('newPhotoTitle').value.trim(),
-    category: document.getElementById('newPhotoCat').value,
-    url: document.getElementById('newPhotoUrl').value.trim()
-  };
-  photos.unshift(item);
-  saveStorage('burakj_photos', photos);
-  e.target.reset();
-  renderGallery();
-  renderAdminLists();
-});
+  fotolar.unshift({
+    id: Date.now(),
+    baslik: document.getElementById("yeniBaslik").value,
+    kat: document.getElementById("yeniKat").value,
+    url: document.getElementById("yeniUrl").value
+  });
+  kaydet(); e.target.reset(); galeriCiz(); adminCiz();
+};
 
-document.getElementById('editInfoForm').addEventListener('submit', e => {
+document.getElementById("bilgiForm").onsubmit = function(e) {
   e.preventDefault();
-  info = {
-    phone: document.getElementById('editPhone').value.trim(),
-    email: document.getElementById('editEmail').value.trim(),
-    insta: document.getElementById('editInsta').value.trim(),
-    city: document.getElementById('editCity').value.trim()
+  bilgi = {
+    tel: document.getElementById("eTel").value,
+    mail: document.getElementById("eMail").value,
+    insta: document.getElementById("eInsta").value,
+    sehir: document.getElementById("eSehir").value
   };
-  saveStorage('burakj_info', info);
-  renderInfo();
-});
+  kaydet(); bilgiCiz();
+};
 
-renderGallery();
-renderInfo();
-renderQr();
+galeriCiz();
+bilgiCiz();
+qrCiz();
