@@ -7,8 +7,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <header class="ust">
+  <header>
     <div class="kap nav">
       <a href="#top" class="logo">BuRaKJ</a>
       <nav>
@@ -16,7 +15,7 @@
         <a href="#paketler">Paketler</a>
         <a href="#iletisim">İletişim</a>
         <a href="#qr">QR</a>
-        <button id="adminAc" class="buton-kucuk">Yönetici</button>
+        <button id="adminAc" class="kucuk">Yönetici</button>
       </nav>
     </div>
   </header>
@@ -24,163 +23,99 @@
   <main id="top">
     <section class="kap giris">
       <div>
-        <p class="etiket">KARAMAN / ERMENEK VE ÇEVRESİ</p>
+        <small>KARAMAN / ERMENEK VE ÇEVRESİ</small>
         <h1>BuRaKJ Fotoğrafçılık</h1>
         <p class="soluk">Düğün, nişan, dış çekim ve portre fotoğrafçılığı.</p>
-        <div class="butonlar">
-          <a href="#paketler" class="buton beyaz">Paketler</a>
-          <a href="#iletisim" class="buton cerceve">İletişim</a>
-        </div>
+        <a href="#paketler" class="btn beyaz">Paketler</a>
+        <a href="#iletisim" class="btn">İletişim</a>
       </div>
-      <img class="giris-foto" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80" alt="Düğün çekimi">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80" alt="Düğün">
     </section>
 
     <section id="portfoy" class="kap bolum">
-      <div class="baslik-satir">
+      <div class="ust-satir">
         <h2>Portföy</h2>
-        <div id="filtreler" class="filtreler">
-          <button class="filtre aktif" data-kat="Tümü">Tümü</button>
-          <button class="filtre" data-kat="Düğün">Düğün</button>
-          <button class="filtre" data-kat="Nişan">Nişan</button>
-          <button class="filtre" data-kat="Portre">Portre</button>
-          <button class="filtre" data-kat="Dış Çekim">Dış Çekim</button>
+        <div id="filtreler">
+          <button class="filtre aktif" data-k="Tümü">Tümü</button>
+          <button class="filtre" data-k="Düğün">Düğün</button>
+          <button class="filtre" data-k="Nişan">Nişan</button>
+          <button class="filtre" data-k="Portre">Portre</button>
+          <button class="filtre" data-k="Dış Çekim">Dış Çekim</button>
         </div>
       </div>
-      <div id="galeri" class="galeri"></div>
+      <div id="galeri" class="grid3"></div>
     </section>
 
-    <section id="paketler" class="bolum koyu-bant">
+    <section id="paketler" class="bolum bant">
       <div class="kap">
         <h2>Paketler</h2>
-        <div class="paketler">
-          <div class="kart">
-            <h3>Portre & Dış Çekim</h3>
-            <p class="fiyat">3.500 TL</p>
-            <ul>
-              <li>2 saat dış mekan çekimi</li>
-              <li>25 düzenlenmiş fotoğraf</li>
-              <li>3 günde teslim</li>
-            </ul>
-            <a href="#iletisim" class="buton cerceve">Tarih Sor</a>
-          </div>
-          <div class="kart oncelikli">
-            <h3>Nişan / Söz</h3>
-            <p class="fiyat">7.500 TL</p>
-            <ul>
-              <li>4 saat çekim</li>
-              <li>60 düzenlenmiş fotoğraf</li>
-              <li>5 günde teslim</li>
-            </ul>
-            <a href="#iletisim" class="buton beyaz">Tarih Sor</a>
-          </div>
-          <div class="kart">
-            <h3>Düğün</h3>
-            <p class="fiyat">14.000 TL</p>
-            <ul>
-              <li>Tam gün çekim</li>
-              <li>120 düzenlenmiş fotoğraf</li>
-              <li>7 günde teslim</li>
-            </ul>
-            <a href="#iletisim" class="buton cerceve">Tarih Sor</a>
-          </div>
+        <div class="grid3">
+          <div class="kart"><h3>Portre & Dış Çekim</h3><b>3.500 TL</b><p>2 saat çekim • 25 fotoğraf • 3 günde teslim</p><a href="#iletisim" class="btn">Tarih Sor</a></div>
+          <div class="kart secili"><h3>Nişan / Söz</h3><b>7.500 TL</b><p>4 saat çekim • 60 fotoğraf • 5 günde teslim</p><a href="#iletisim" class="btn beyaz">Tarih Sor</a></div>
+          <div class="kart"><h3>Düğün</h3><b>14.000 TL</b><p>Tam gün • 120 fotoğraf • 7 günde teslim</p><a href="#iletisim" class="btn">Tarih Sor</a></div>
         </div>
       </div>
     </section>
 
-    <section id="iletisim" class="kap bolum iletisim">
+    <section id="iletisim" class="kap bolum iki">
       <div>
         <h2>İletişim</h2>
-        <p><strong>Telefon:</strong> <span id="bilgiTel"></span></p>
-        <p><strong>E-posta:</strong> <span id="bilgiMail"></span></p>
-        <p><strong>Instagram:</strong> <span id="bilgiInsta"></span></p>
-        <p><strong>Konum:</strong> <span id="bilgiSehir"></span></p>
+        <p class="satir-alt"><b>Telefon:</b> <span id="bTel"></span></p>
+        <p class="satir-alt"><b>E-posta:</b> <span id="bMail"></span></p>
+        <p class="satir-alt"><b>Konum:</b> <span id="bSehir"></span></p>
       </div>
       <form id="talepForm" class="kutu">
         <h3>Teklif Al</h3>
-        <input id="ad" type="text" required placeholder="Ad Soyad">
-        <input id="tel" type="tel" required placeholder="Telefon">
-        <select id="tur">
-          <option>Düğün</option>
-          <option>Nişan / Söz</option>
-          <option>Portre</option>
-          <option>Dış Çekim</option>
-        </select>
-        <textarea id="not" rows="3" placeholder="Tarih ve mekan notu"></textarea>
-        <button type="submit" class="buton beyaz">Gönder</button>
-        <p id="formMesaj" class="mesaj"></p>
+        <input id="ad" required placeholder="Ad Soyad">
+        <input id="tel" required placeholder="Telefon">
+        <select id="tur"><option>Düğün</option><option>Nişan / Söz</option><option>Portre</option><option>Dış Çekim</option></select>
+        <textarea id="not" rows="3" placeholder="Tarih ve mekan"></textarea>
+        <button class="btn beyaz">Gönder</button>
+        <p id="formMsg" class="ok"></p>
       </form>
     </section>
 
-    <section id="qr" class="bolum koyu-bant">
-      <div class="kap qr-alan">
-        <div class="qr-cerceve">
-          <img id="qrResim" alt="QR Kod">
-        </div>
-        <a id="qrIndir" class="buton cerceve" download="burakj-qr.png">QR İndir</a>
+    <section id="qr" class="bolum bant">
+      <div class="kap qr-kutu">
+        <img id="qrImg" alt="QR Kod">
+        <a id="qrIndir" class="btn" download="burakj-qr.png">QR İndir</a>
       </div>
     </section>
   </main>
 
-  <footer class="alt">
-    <div class="kap">© 2026 BuRaKJ Fotoğrafçılık — Karaman / Ermenek</div>
-  </footer>
+  <footer>© 2026 BuRaKJ Fotoğrafçılık — Karaman / Ermenek</footer>
 
   <div id="fotoModal" class="modal gizli">
-    <div class="modal-foto">
-      <button id="fotoKapat" class="buton-kucuk">Kapat</button>
-      <img id="buyukFoto" alt="">
-      <p id="buyukYazi"></p>
-    </div>
+    <div class="orta"><button id="fotoKapat" class="kucuk">Kapat</button><img id="buyukFoto" alt=""><p id="buyukYazi"></p></div>
   </div>
 
   <div id="adminModal" class="modal gizli">
-    <div class="modal-kutu">
-      <div class="baslik-satir">
-        <h3>Yönetici</h3>
-        <button id="adminKapat" class="buton-kucuk">Kapat</button>
-      </div>
-
+    <div class="modal-ic">
+      <div class="ust-satir"><h3>Yönetici</h3><button id="adminKapat" class="kucuk">Kapat</button></div>
       <form id="girisForm" class="dikey">
-        <input id="kadi" type="text" required placeholder="Kullanıcı adı">
+        <input id="kadi" required placeholder="Kullanıcı adı">
         <input id="sifre" type="password" required placeholder="Şifre">
-        <button type="submit" class="buton beyaz">Giriş Yap</button>
-        <p id="girisHata" class="hata"></p>
+        <button class="btn beyaz">Giriş Yap</button>
+        <p id="hata" class="hata"></p>
       </form>
-
-      <div id="adminIcerik" class="dikey gizli">
-        <button id="cikisBtn" class="buton-kucuk">Çıkış Yap</button>
-
-        <form id="fotoEkleForm" class="kutu dikey">
+      <div id="adminIc" class="dikey gizli">
+        <button id="cikis" class="kucuk">Çıkış</button>
+        <form id="ekleForm" class="kutu">
           <h4>Fotoğraf Ekle</h4>
-          <input id="yeniBaslik" type="text" required placeholder="Başlık">
-          <select id="yeniKat">
-            <option>Düğün</option>
-            <option>Nişan</option>
-            <option>Portre</option>
-            <option>Dış Çekim</option>
-          </select>
-          <input id="yeniUrl" type="url" required placeholder="Fotoğraf linki (https://...)">
-          <button type="submit" class="buton beyaz">Ekle</button>
+          <input id="yBaslik" required placeholder="Başlık">
+          <select id="yKat"><option>Düğün</option><option>Nişan</option><option>Portre</option><option>Dış Çekim</option></select>
+          <input id="yUrl" type="url" required placeholder="Fotoğraf linki">
+          <button class="btn beyaz">Ekle</button>
         </form>
-
-        <div class="kutu dikey">
-          <h4>Fotoğraflar</h4>
-          <div id="adminFotoListe" class="dikey"></div>
-        </div>
-
-        <form id="bilgiForm" class="kutu dikey">
-          <h4>İletişim Bilgileri</h4>
-          <input id="eTel" type="text" placeholder="Telefon">
-          <input id="eMail" type="text" placeholder="E-posta">
-          <input id="eInsta" type="text" placeholder="Instagram">
-          <input id="eSehir" type="text" placeholder="Konum">
-          <button type="submit" class="buton cerceve">Kaydet</button>
+        <div class="kutu"><h4>Fotoğraflar</h4><div id="aFoto" class="dikey"></div></div>
+        <form id="bilgiForm" class="kutu">
+          <h4>Bilgileri Güncelle</h4>
+          <input id="eTel" placeholder="Telefon">
+          <input id="eMail" placeholder="E-posta">
+          <input id="eSehir" placeholder="Konum">
+          <button class="btn">Kaydet</button>
         </form>
-
-        <div class="kutu dikey">
-          <h4>Gelen Talepler</h4>
-          <div id="adminTalepListe" class="dikey"></div>
-        </div>
+        <div class="kutu"><h4>Gelen Talepler</h4><div id="aTalep" class="dikey"></div></div>
       </div>
     </div>
   </div>
