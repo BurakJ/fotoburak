@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuRaKJ Fotoğrafçılık</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-row">
+      <a href="#top" class="brand">BuRaKJ</a>
+      <nav class="nav">
+        <a href="#portfoy">Portföy</a>
+        <a href="#paketler">Paketler</a>
+        <a href="#iletisim">İletişim</a>
+        <a href="#qr">QR Kod</a>
+        <button type="button" class="nav-btn" id="openAdminBtn">Yönetici</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-text">
+        <p class="eyebrow">ANKARA & ÇEVRESİ</p>
+        <h1>BuRaKJ Fotoğrafçılık</h1>
+        <p class="lead">
+          Düğün, nişan, dış çekim ve portre fotoğrafçılığı. Doğal ışık, sade kadraj ve zamanında teslim.
+        </p>
+        <div class="actions">
+          <a href="#paketler" class="btn btn-primary">Paketleri İncele</a>
+          <a href="#iletisim" class="btn btn-outline">Teklif Al</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img
+          src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80"
+          alt="Düğün fotoğraf çekimi"
+        />
+      </div>
+    </section>
+
+    <section id="portfoy" class="section container">
+      <div class="section-head">
+        <div>
+          <h2>Portföy</h2>
+          <p class="muted">Son çekimlerden seçilmiş kareler. Büyütmek için fotoğrafa tıkla.</p>
+        </div>
+        <div class="filters" id="filterBar">
+          <button type="button" class="filter-btn active" data-cat="Tümü">Tümü</button>
+          <button type="button" class="filter-btn" data-cat="Düğün">Düğün</button>
+          <button type="button" class="filter-btn" data-cat="Nişan">Nişan</button>
+          <button type="button" class="filter-btn" data-cat="Portre">Portre</button>
+          <button type="button" class="filter-btn" data-cat="Dış Çekim">Dış Çekim</button>
+        </div>
+      </div>
+      <div class="gallery" id="galleryGrid"></div>
+    </section>
+
+    <section id="paketler" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Çekim Paketleri</h2>
+            <p class="muted">İhtiyaca göre düzenlenebilir, ek ücret yok.</p>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <p class="card-tag">TEMEL</p>
+            <h3>Portre & Dış Çekim</h3>
+            <p class="price">3.500 TL</p>
+            <ul class="list">
+              <li>2 saat dış mekan çekimi</li>
+              <li>25 adet düzenlenmiş fotoğraf</li>
+              <li>Tüm ham karelerin dijital teslimi</li>
+              <li>3 iş günü içinde teslim</li>
+            </ul>
+            <a href="#iletisim" class="btn btn-outline full">Tarih Sor</a>
+          </article>
+
+          <article class="card card-featured">
+            <p class="card-tag">EN ÇOK TERCİH EDİLEN</p>
+            <h3>Nişan / Söz Paketi</h3>
+            <p class="price">7.500 TL</p>
+            <ul class="list">
+              <li>4 saat organizasyon + dış çekim</li>
+              <li>60 adet düzenlenmiş fotoğraf</li>
+              <li>Dijital galeri linki (QR ile paylaşım)</li>
+              <li>5 iş günü içinde teslim</li>
+            </ul>
+            <a href="#iletisim" class="btn btn-primary full">Tarih Sor</a>
+          </article>
+
+          <article class="card">
+            <p class="card-tag">TAM GÜN</p>
+            <h3>Düğün Paketi</h3>
+            <p class="price">14.000 TL</p>
+            <ul class="list">
+              <li>Hazırlık + dış çekim + düğün</li>
+              <li>120 adet düzenlenmiş fotoğraf</li>
+              <li>Basılı albüm seçeneği</li>
+              <li>7 iş günü içinde teslim</li>
+            </ul>
+            <a href="#iletisim" class="btn btn-outline full">Tarih Sor</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim" class="section container">
+      <div class="contact-grid">
+        <div>
+          <h2>İletişim</h2>
+          <p class="muted">Tarih uygunluğu ve özel çekim talepleri için yazabilirsin.</p>
+          <dl class="info-list">
+            <div><dt>Telefon</dt><dd id="infoPhone">0555 000 00 00</dd></div>
+            <div><dt>E-posta</dt><dd id="infoEmail">iletisim@burakjfoto.com</dd></div>
+            <div><dt>Instagram</dt><dd id="infoInsta">@burakjfoto</dd></div>
+            <div><dt>Şehir</dt><dd id="infoCity">Ankara</dd></div>
+          </dl>
+        </div>
+        <form id="contactForm" class="panel">
+          <h3>Randevu / Teklif Formu</h3>
+          <label>Ad Soyad
+            <input type="text" id="reqName" required placeholder="Örn: Ahmet Yılmaz" />
+          </label>
+          <label>Telefon
+            <input type="tel" id="reqPhone" required placeholder="05XX XXX XX XX" />
+          </label>
+          <label>Çekim Türü
+            <select id="reqType">
+              <option value="Düğün">Düğün</option>
+              <option value="Nişan / Söz">Nişan / Söz</option>
+              <option value="Portre">Portre</option>
+              <option value="Dış Çekim">Dış Çekim</option>
+            </select>
+          </label>
+          <label>Not / Tarih
+            <textarea id="reqNote" rows="3" placeholder="Düşündüğünüz tarih ve mekan..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary full">Talep Gönder</button>
+          <p id="contactMsg" class="msg"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="qr" class="section section-alt">
+      <div class="container qr-box">
+        <div>
+          <h2>Tek / Sonsuz QR Menü</h2>
+          <p class="muted">
+            Bu QR kod doğrudan bu siteyi açar. Süresi dolmaz, okutma limiti yoktur; baskıya veya kartvizite koyup herkesle paylaşabilirsin.
+          </p>
+          <p class="qr-url" id="qrUrlText"></p>
+          <a id="downloadQrBtn" class="btn btn-outline" download="burakj-foto-qr.png">QR Görselini İndir</a>
+        </div>
+        <div class="qr-frame">
+          <img id="qrImage" alt="BuRaKJ Fotoğrafçılık QR Kod" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <span>© 2026 BuRaKJ Fotoğrafçılık</span>
+      <span class="muted">Tüm hakları saklıdır.</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="modal hidden" id="lightboxModal">
+    <div class="lightbox-inner">
+      <button type="button" class="close-btn" id="closeLightbox">Kapat ×</button>
+      <img id="lightboxImg" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Yönetici Modal -->
+  <div class="modal hidden" id="adminModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Yönetici Paneli</h3>
+        <button type="button" class="close-btn" id="closeAdmin">Kapat ×</button>
+      </div>
+
+      <form id="loginForm" class="stack">
+        <p class="muted">Siteyi düzenlemek için giriş yap.</p>
+        <label>Kullanıcı Adı
+          <input type="text" id="loginUser" required autocomplete="username" />
+        </label>
+        <label>Şifre
+          <input type="password" id="loginPass" required autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn btn-primary full">Giriş Yap</button>
+        <p id="loginMsg" class="msg error"></p>
+      </form>
+
+      <div id="adminBody" class="stack hidden">
+        <div class="admin-bar">
+          <span>Giriş yapıldı: <strong>admin</strong></span>
+          <button type="button" class="btn btn-outline small" id="logoutBtn">Çıkış</button>
+        </div>
+
+        <form id="addPhotoForm" class="panel-inner stack">
+          <h4>Portföye Fotoğraf Ekle</h4>
+          <input type="text" id="newPhotoTitle" required placeholder="Başlık (Örn: Kır Düğünü)" />
+          <select id="newPhotoCat">
+            <option value="Düğün">Düğün</option>
+            <option value="Nişan">Nişan</option>
+            <option value="Portre">Portre</option>
+            <option value="Dış Çekim">Dış Çekim</option>
+          </select>
+          <input type="url" id="newPhotoUrl" required placeholder="Fotoğraf URL (https://...)" />
+          <button type="submit" class="btn btn-primary small">Ekle</button>
+        </form>
+
+        <div class="panel-inner stack">
+          <h4>Mevcut Fotoğraflar</h4>
+          <div id="adminPhotoList" class="admin-list"></div>
+        </div>
+
+        <form id="editInfoForm" class="panel-inner stack">
+          <h4>İletişim Bilgilerini Güncelle</h4>
+          <input type="text" id="editPhone" placeholder="Telefon" />
+          <input type="text" id="editEmail" placeholder="E-posta" />
+          <input type="text" id="editInsta" placeholder="Instagram" />
+          <input type="text" id="editCity" placeholder="Şehir" />
+          <button type="submit" class="btn btn-outline small">Bilgileri Kaydet</button>
+        </form>
+
+        <div class="panel-inner stack">
+          <h4>Gelen Randevu Talepleri</h4>
+          <div id="adminReqList" class="admin-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
